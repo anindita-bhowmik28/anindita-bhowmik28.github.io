@@ -100,7 +100,9 @@ export function Projects() {
           A collection of work created through experimentation, collaboration,
           and continuous learning.
         </p>
-        <div className="project-grid">
+        <div
+          className={`project-grid${projects.length === 1 ? ' project-grid--single' : ''}`}
+        >
           {projects.map((project) => (
             <ProjectCard project={project} key={project.title} />
           ))}

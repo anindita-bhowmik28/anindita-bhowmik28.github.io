@@ -1063,6 +1063,11 @@ h2 {
   margin-top: 3rem;
 }
 
+.project-grid--single {
+  max-width: 48rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .project-card {
   display: flex;
   min-height: 20rem;
@@ -1702,16 +1707,24 @@ h2 {
 
 @media (max-width: 900px) {
   .hero__grid {
-    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
+  }
+
+  .hero__name {
+    font-size: clamp(3.25rem, 7.5vw, 5rem);
+  }
+
+  .hero__intro {
+    font-size: 1rem;
   }
 
   .hero__visual {
-    order: -1;
-    margin-bottom: 2rem;
+    min-width: 0;
   }
 
   .portrait-stage {
-    width: min(100%, 22rem);
+    width: min(100%, 26rem);
     margin-inline: auto;
   }
 
@@ -1751,8 +1764,85 @@ h2 {
 }
 
 @media (max-width: 720px) {
+  .site-header {
+    display: grid;
+    gap: 0.7rem 1rem;
+    overflow: hidden;
+    padding: 0.75rem 1rem 0.7rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .site-header .wordmark {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-header > .button {
+    justify-self: end;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.7rem;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .site-header nav {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    scrollbar-width: none;
+  }
+
+  .site-header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .site-header ul {
+    width: max-content;
+    min-width: 100%;
+    justify-content: space-between;
+    gap: 1.1rem;
+  }
+
+  .site-header nav a {
+    font-size: 0.72rem;
+  }
+
+  .hero {
+    min-height: auto;
+    align-items: flex-start;
+    padding-top: 9rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .hero__grid {
+    gap: 2.5rem;
+    grid-template-columns: 1fr;
+  }
+
   .hero__name {
     font-size: clamp(2.5rem, 12vw, 3.5rem);
+  }
+
+  .hero__text {
+    position: relative;
+    z-index: 2;
+    max-width: 35rem;
+  }
+
+  .hero__visual {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .portrait-stage {
+    width: min(76vw, 18rem);
+    max-height: none;
+  }
+
+  .hero__scroll-cue {
+    display: none;
   }
 
   .browser-about {
